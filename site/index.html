@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elad Alayoff · DevOps Engineer</title>
+  <meta name="description" content="Elad Alayoff — DevOps & Site Reliability Engineer. Kubernetes, GitOps, Terraform, AWS and platform engineering.">
+  <meta name="theme-color" content="#0b1020">
+  <meta property="og:title" content="Elad Alayoff · DevOps Engineer">
+  <meta property="og:description" content="DevOps & SRE building platforms on Kubernetes, GitOps and AWS.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/elad.png">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" id="top">
+    <div class="container nav__inner">
+      <a class="brand" href="#top" aria-label="Elad Alayoff, home">
+        <span class="brand__mark">EA</span>
+        <span class="brand__name">Elad Alayoff</span>
+      </a>
+      <nav aria-label="Sections">
+        <ul class="nav__links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#contact" class="nav__cta">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> Open to new opportunities</p>
+          <h1>Elad Alayoff</h1>
+          <p class="hero__role">DevOps &amp; Site Reliability Engineer</p>
+          <p class="hero__lead">
+            I build platforms that let teams ship safely and fast — multi-tenant GitOps on Kubernetes,
+            event-driven automation, and AWS infrastructure defined entirely as code.
+          </p>
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="mailto:elad.alayoff1@gmail.com">Get in touch</a>
+            <a class="btn btn--ghost" href="#experience">View experience</a>
+          </div>
+          <ul class="hero__meta">
+            <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>Ness Ziona, Israel</li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3Zm-6.18 9.4v4L12 20l6.18-3.6v-4L12 16l-6.18-3.6Z"/></svg>B.Sc. Computer Science (in progress)</li>
+          </ul>
+        </div>
+
+        <div class="hero__visual">
+          <div class="avatar">
+            <img src="assets/elad.png" alt="Portrait of Elad Alayoff" width="291" height="271">
+          </div>
+          <pre class="terminal" aria-hidden="true"><code><span class="t-dim">$</span> kubectl get platform -o wide
+<span class="t-key">NAME</span>         <span class="t-key">STATUS</span>   <span class="t-key">STACK</span>
+gitops       <span class="t-ok">Ready</span>    ArgoCD · Helmfile
+faas         <span class="t-ok">Ready</span>    Fission · KEDA · Kafka
+cloud-infra  <span class="t-ok">Ready</span>    Terraform · AWS EKS
+ci-cd        <span class="t-ok">Ready</span>    GitHub Actions · GitLab CI</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+      <div class="container">
+        <h2 class="section__title"><span class="section__num">01</span> About</h2>
+        <div class="about">
+          <p>
+            DevOps &amp; Site Reliability Engineer with hands-on experience managing and automating large-scale
+            enterprise infrastructure. I care about reliability and performance, and I like solving them with
+            simple, scalable solutions.
+          </p>
+          <p>
+            I enjoy owning infrastructure challenges end-to-end — from architecture and planning, through
+            automation and continuous deployment, to platform engineering that makes other teams faster.
+            I combine that hands-on work with an ongoing B.Sc. in Computer Science.
+          </p>
+          <ul class="stats">
+            <li><strong>3+ yrs</strong><span>DevOps &amp; platform engineering</span></li>
+            <li><strong>Multi-tenant</strong><span>GitOps platform on Kubernetes</span></li>
+            <li><strong>IaC-first</strong><span>AWS with Terraform &amp; OIDC</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section section--alt" id="experience">
+      <div class="container">
+        <h2 class="section__title"><span class="section__num">02</span> Experience</h2>
+
+        <article class="job">
+          <header class="job__head">
+            <div>
+              <h3>DevOps Engineer</h3>
+              <p class="job__org">Israel Defense Forces (IDF) · Tikshuv</p>
+            </div>
+            <p class="job__date">07/2023 – 09/2026</p>
+          </header>
+
+          <div class="cards">
+            <div class="card">
+              <div class="card__icon" aria-hidden="true">⎈</div>
+              <h4>GitOps &amp; Platform Engineering</h4>
+              <ul>
+                <li>Built a scalable, <b>multi-tenant GitOps platform</b> on Kubernetes using ArgoCD, ApplicationSets and Helmfile, automating end-to-end service provisioning and add-on deployment (ingress-nginx, external-secrets).</li>
+                <li>Streamlined secure team onboarding at scale with custom Helmfile plugins for dynamic templating across private repositories, enforcing strict RBAC, resource whitelisting and environment isolation via AppProject CRDs.</li>
+              </ul>
+              <p class="tags"><span>ArgoCD</span><span>Helmfile</span><span>RBAC</span></p>
+            </div>
+
+            <div class="card">
+              <div class="card__icon" aria-hidden="true">λ</div>
+              <h4>Internal FaaS Platform</h4>
+              <ul>
+                <li>Developed an internal <b>event-driven FaaS platform</b> on Kubernetes with Fission and KEDA, triggering serverless automations from external Apache Kafka topics, plus a Next.js self-service portal (Keycloak SSO) for on-demand and cron jobs.</li>
+                <li>Implemented end-to-end observability: execution metadata in PostgreSQL and real-time automation logs streamed through Grafana Loki and S3.</li>
+              </ul>
+              <p class="tags"><span>Fission</span><span>KEDA</span><span>Kafka</span><span>Loki</span></p>
+            </div>
+
+            <div class="card">
+              <div class="card__icon" aria-hidden="true">☁</div>
+              <h4>Cloud Infrastructure &amp; Automated Environments</h4>
+              <ul>
+                <li>Architected and provisioned <b>modular AWS infrastructure</b> from scratch with Terraform (VPC, EKS, IAM, S3), enforcing least-privilege policies and locked remote state.</li>
+                <li>Automated <b>ephemeral test environments</b> in GitHub Actions with OIDC — infrastructure provisioned on pull request and torn down on merge, eliminating environment bottlenecks and configuration drift.</li>
+              </ul>
+              <p class="tags"><span>Terraform</span><span>AWS EKS</span><span>OIDC</span></p>
+            </div>
+
+            <div class="card">
+              <div class="card__icon" aria-hidden="true">⚙</div>
+              <h4>CI/CD &amp; Developer Experience</h4>
+              <ul>
+                <li>Optimized GitLab CI and Maven pipelines for multiple teams with dependency caching and automated ephemeral review environments in OpenShift, speeding up builds and cutting infrastructure overhead.</li>
+                <li>Standardized integration testing and artifact distribution using GitLab CI services (PostgreSQL, MongoDB) and custom Python and Bash automation.</li>
+              </ul>
+              <p class="tags"><span>GitLab CI</span><span>OpenShift</span><span>Maven</span></p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section" id="skills">
+      <div class="container">
+        <h2 class="section__title"><span class="section__num">03</span> Skills</h2>
+        <div class="skills">
+          <div class="skill-group">
+            <h3>Infrastructure &amp; Cloud</h3>
+            <ul class="chips">
+              <li>Kubernetes</li><li>OpenShift</li><li>ArgoCD</li><li>Helm</li><li>KEDA</li><li>Istio</li>
+              <li>Terraform</li><li>Docker</li><li>Linux</li>
+              <li>AWS — EKS, EC2, VPC, IAM, S3, DynamoDB</li>
+              <li>Azure — AKS, Storage, Networks</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>CI/CD &amp; Automation</h3>
+            <ul class="chips">
+              <li>GitHub Actions</li><li>GitLab CI</li><li>Maven</li><li>JFrog Artifactory</li><li>SonarQube</li>
+              <li>Python</li><li>Bash</li><li>TypeScript</li><li>Next.js</li><li>Git</li><li>Jira</li>
+            </ul>
+          </div>
+          <div class="skill-group">
+            <h3>Observability, Security &amp; Messaging</h3>
+            <ul class="chips">
+              <li>Prometheus</li><li>Grafana</li><li>Grafana Loki</li><li>Apache Kafka</li>
+              <li>Vault</li><li>Keycloak</li><li>PostgreSQL</li><li>MongoDB</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section section--alt" id="education">
+      <div class="container">
+        <h2 class="section__title"><span class="section__num">04</span> Education &amp; Certificates</h2>
+        <div class="edu">
+          <div class="edu__item">
+            <p class="edu__date">10/2024 – Present</p>
+            <h3>B.Sc. Computer Science</h3>
+            <p>The College of Management Academic Studies</p>
+          </div>
+          <div class="edu__item">
+            <p class="edu__date">09/2022 – 06/2023</p>
+            <h3>Practical Engineering in Software Engineering</h3>
+            <p>Gymnasia Realit</p>
+          </div>
+          <div class="edu__item edu__item--cert">
+            <p class="edu__date">Certificate</p>
+            <h3>Site Reliability Engineering (SRE)</h3>
+            <p>Basmach — IDF School of Computer Science</p>
+          </div>
+          <div class="edu__item">
+            <p class="edu__date">Languages</p>
+            <h3>Hebrew · English</h3>
+            <p>Hebrew native, English professional</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <div class="container contact__inner">
+        <h2>Let's build something reliable.</h2>
+        <p>I'm open to DevOps, SRE and Platform Engineering roles. The fastest way to reach me is email.</p>
+        <div class="contact__actions">
+          <a class="btn btn--primary" href="mailto:elad.alayoff1@gmail.com">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z"/></svg>
+            elad.alayoff1@gmail.com
+          </a>
+          <!-- TODO: replace the href with your LinkedIn profile URL, e.g. https://www.linkedin.com/in/your-handle -->
+          <a class="btn btn--ghost" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14ZM8.34 17.34V10H5.67v7.34h2.67ZM7 8.83a1.55 1.55 0 1 0 0-3.1 1.55 1.55 0 0 0 0 3.1Zm11.34 8.51v-4.03c0-2.16-1.15-3.17-2.7-3.17a2.33 2.33 0 0 0-2.11 1.16V10h-2.66v7.34h2.66v-3.63c0-.96.18-1.89 1.37-1.89 1.17 0 1.19 1.1 1.19 1.95v3.57h2.25Z"/></svg>
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© <span id="year">2026</span> Elad Alayoff</p>
+      <p class="footer__note">Served from Amazon S3 + CloudFront · provisioned with Terraform</p>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
