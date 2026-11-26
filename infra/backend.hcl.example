@@ -1,0 +1,6 @@
+# Generated for you as backend.hcl by `terraform apply` in ../bootstrap.
+# Copy this file to backend.hcl only if you create the bucket some other way.
+bucket       = "resume-site-tfstate-<account-id>"
+region       = "eu-north-1"
+encrypt      = true
+use_lockfile = true

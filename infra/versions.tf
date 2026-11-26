@@ -8,16 +8,12 @@ terraform {
     }
   }
 
-  # Local state by default, so `terraform apply` works on a fresh clone.
-  # To use remote state with native S3 locking, create a state bucket and uncomment:
-  #
-  # backend "s3" {
-  #   bucket       = "<your-state-bucket>"
-  #   key          = "resume-site/terraform.tfstate"
-  #   region       = "eu-north-1"
-  #   encrypt      = true
-  #   use_lockfile = true
-  # }
+  # Remote state in S3 with native locking (no DynamoDB).
+  # The bucket comes from ../bootstrap, which also writes backend.hcl:
+  #   terraform init -backend-config=backend.hcl
+  backend "s3" {
+    key = "resume-site/terraform.tfstate"
+  }
 }
 
 provider "aws" {

@@ -14,7 +14,8 @@ Browser ──HTTPS──▶ CloudFront (CDN, TLS, security headers)
 | Path | Contents |
 |---|---|
 | `site/` | The website: plain HTML, CSS and a little JavaScript. No build step. |
-| `infra/` | Terraform that creates the bucket, the CloudFront distribution and uploads the site. |
+| `bootstrap/` | One-time Terraform that creates the S3 bucket holding Terraform state. |
+| `infra/` | Terraform that creates the website bucket, the CloudFront distribution and uploads the site. State lives in the bootstrap bucket. |
 | `.github/workflows/ci.yml` | CI: `terraform fmt`, `terraform validate` and HTML validation on every push and PR. |
 
 ## Security and best practices
@@ -30,13 +31,39 @@ Browser ──HTTPS──▶ CloudFront (CDN, TLS, security headers)
 
 **Prerequisites:** Terraform ≥ 1.10, AWS CLI v2, and AWS credentials (`aws login`).
 
+### 1. Create the remote state bucket (once)
+
 ```bash
-aws login
-cd infra
+cd bootstrap
 terraform init
+terraform apply
+```
+
+This creates `resume-site-tfstate-<account-id>`:
+- private;
+- encrypted;
+- versioned, so you can roll back a bad state file;
+- TLS-only;
+- protected by `prevent_destroy`.
+
+It also writes `infra/backend.hcl`. Locking uses S3 native lock files (`use_lockfile = true`), so there is no DynamoDB table.
+
+*Optional:* move the bootstrap's own state into the bucket. In `bootstrap/versions.tf`, uncomment the `backend "s3"` block, then run:
+
+```bash
+terraform init -backend-config=../infra/backend.hcl -migrate-state
+```
+
+### 2. Deploy the website
+
+```bash
+cd ../infra
+terraform init -backend-config=backend.hcl
 terraform plan
 terraform apply
 ```
+
+If you already applied `infra` with local state before, add `-migrate-state` to the `init` command so Terraform copies the existing state into S3.
 
 The `website_url` output is your live site (`https://<id>.cloudfront.net`). The first deployment takes about 5–10 minutes while CloudFront rolls out.
 
@@ -56,8 +83,6 @@ For a personal site this stays inside the AWS Free Tier / credits: CloudFront's 
 
 - **Custom domain:** an ACM certificate in `us-east-1` plus a Route 53 alias record, then set `aliases` and `viewer_certificate` on the distribution.
 - **Deploy from CI with OIDC:** a GitHub Actions workflow that assumes an IAM role through OIDC (no stored AWS keys) and runs `terraform apply` on merge to `main`.
-- **Remote state:** an S3 backend with native locking (`use_lockfile = true`); the block is ready in `infra/versions.tf`.
-
 ## Run locally
 
 ```bash
