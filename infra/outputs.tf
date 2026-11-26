@@ -8,6 +8,11 @@ output "bucket_name" {
   value       = aws_s3_bucket.site.id
 }
 
+output "budget_name" {
+  description = "Monthly cost budget for this site, if budget_alert_email is set."
+  value       = one(aws_budgets_budget.site[*].name)
+}
+
 output "cloudfront_distribution_id" {
   description = "Use it to invalidate the cache manually: aws cloudfront create-invalidation --distribution-id <id> --paths '/*'"
   value       = aws_cloudfront_distribution.site.id

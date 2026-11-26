@@ -75,6 +75,12 @@ The `website_url` output is your live site (`https://<id>.cloudfront.net`). The 
 
 ### Cost
 
+**Budget alert:** set `budget_alert_email` in `infra/terraform.tfvars`; copy it from `terraform.tfvars.example`. The file is gitignored, so your email stays out of the repo. Terraform then creates a monthly AWS Budget, $2 by default, for CloudFront + S3.
+- It excludes credits, so it shows real usage.
+- It emails you at 50% and 100% of the budget, and when the forecast passes 100%.
+- It's scoped by service, not by tag, because tag-based budgets need cost allocation tags. Some accounts, such as AWS-managed member accounts, can't turn those on.
+
+
 For a personal site this stays inside the AWS Free Tier / credits: CloudFront's always-free tier covers 1 TB of transfer and 10M requests a month, and the S3 storage is a few hundred KB.
 
 ## Before going live

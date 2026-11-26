@@ -22,6 +22,23 @@ variable "site_dir" {
   default     = "../site"
 }
 
+variable "budget_alert_email" {
+  description = "Email for budget alerts. Leave empty to skip creating the budget. Set it in terraform.tfvars (gitignored) to keep it out of the repo."
+  type        = string
+  default     = ""
+}
+
+variable "monthly_budget_usd" {
+  description = "Monthly budget for CloudFront + S3, in USD."
+  type        = number
+  default     = 2
+
+  validation {
+    condition     = var.monthly_budget_usd > 0
+    error_message = "monthly_budget_usd must be greater than 0."
+  }
+}
+
 variable "price_class" {
   description = "CloudFront price class. PriceClass_100 = North America + Europe edge locations (cheapest)."
   type        = string
