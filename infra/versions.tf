@@ -10,7 +10,7 @@ terraform {
 
   # Remote state in S3 with native locking (no DynamoDB).
   # The bucket comes from ../bootstrap, which also writes backend.hcl:
-  #   terraform init -backend-config=backend.hcl
+  #   terraform init "-backend-config=backend.hcl"
   backend "s3" {
     key = "resume-site/terraform.tfstate"
   }

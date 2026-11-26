@@ -51,17 +51,19 @@ It also writes `infra/backend.hcl`. Locking uses S3 native lock files (`use_lock
 *Optional:* move the bootstrap's own state into the bucket. In `bootstrap/versions.tf`, uncomment the `backend "s3"` block, then run:
 
 ```bash
-terraform init -backend-config=../infra/backend.hcl -migrate-state
+terraform init "-backend-config=../infra/backend.hcl" -migrate-state
 ```
 
 ### 2. Deploy the website
 
 ```bash
 cd ../infra
-terraform init -backend-config=backend.hcl
+terraform init "-backend-config=backend.hcl"
 terraform plan
 terraform apply
 ```
+
+> **Windows PowerShell:** keep the quotes around `-backend-config=backend.hcl`. Without them, PowerShell splits the argument at the `.` and `init` fails with "No positional arguments are expected".
 
 If you already applied `infra` with local state before, add `-migrate-state` to the `init` command so Terraform copies the existing state into S3.
 

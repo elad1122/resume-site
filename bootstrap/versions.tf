@@ -13,7 +13,7 @@ terraform {
   }
 
   # Step 1: leave this commented out and run `terraform apply` with local state.
-  # Step 2 (optional): uncomment, then run `terraform init -backend-config=../infra/backend.hcl -migrate-state`
+  # Step 2 (optional): uncomment, then run `terraform init "-backend-config=../infra/backend.hcl" -migrate-state`
   #                    to move this bootstrap's own state into the bucket it created.
   #
   # backend "s3" {

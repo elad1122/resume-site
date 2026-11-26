@@ -249,7 +249,10 @@ resource "aws_cloudfront_distribution" "site" {
 resource "terraform_data" "invalidate_cache" {
   triggers_replace = [for f in local.site_files : aws_s3_object.site[f].etag]
 
+  # Runs the AWS CLI directly instead of through a shell, so "/*" isn't
+  # mangled by cmd.exe on Windows or glob-expanded by sh on Linux.
   provisioner "local-exec" {
-    command = "aws cloudfront create-invalidation --distribution-id ${aws_cloudfront_distribution.site.id} --paths \"/*\""
+    interpreter = ["aws", "cloudfront", "create-invalidation", "--distribution-id", aws_cloudfront_distribution.site.id, "--output", "text", "--query", "Invalidation.Id", "--paths"]
+    command     = "/*"
   }
 }
